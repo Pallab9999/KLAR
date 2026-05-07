@@ -1,11 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import dynamic from "next/dynamic"
 import { usePathname } from "next/navigation"
-
-// React Joyride must be loaded dynamically without SSR
-const Joyride = dynamic(() => import("react-joyride"), { ssr: false })
+import { Joyride, type CallBackProps, type Status } from "react-joyride"
 
 export function GuidedTour() {
   const [run, setRun] = useState(false)
@@ -20,9 +17,9 @@ export function GuidedTour() {
     }
   }, [pathname])
 
-  const handleJoyrideCallback = (data: any) => {
+  const handleJoyrideCallback = (data: CallBackProps) => {
     const { status } = data
-    const finishedStatuses = ["finished", "skipped"]
+    const finishedStatuses: Status[] = ["finished", "skipped"]
 
     if (finishedStatuses.includes(status)) {
       setRun(false)

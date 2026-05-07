@@ -7,7 +7,7 @@ import anthropic
 from app.config import settings
 from app.db.models import Signal
 from sqlalchemy import select
-from app.db.session import async_session_maker
+from app.db.session import async_session_factory
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ async def generate_chat_stream(org_id: str, query: str) -> AsyncGenerator[str, N
     # similarity search on the `embedding` column of the Signal table.
     
     signals_context = ""
-    async with async_session_maker() as session:
+    async with async_session_factory() as session:
         result = await session.execute(
             select(Signal)
             .where(Signal.org_id == org_id)
