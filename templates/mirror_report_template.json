@@ -1,0 +1,57 @@
+{
+  "org_id": "00000000-0000-0000-0000-000000000000",
+  "version": 1,
+  "generated_at": "2026-05-07T20:00:00Z",
+  "total_bottlenecks": 12,
+  "total_annual_cost_eur": 485000,
+  "avg_confidence": 0.74,
+  "interviews_completed": 6,
+  "signals_processed": 1842,
+  "executive_summary": "Three-paragraph summary...",
+  "report_json": {
+    "process_graph": {
+      "nodes": [
+        {
+          "id": "node-1",
+          "name": "Supplier Approval",
+          "department": "Operations",
+          "node_type": "process",
+          "owner_role": "Procurement Lead",
+          "avg_delay_days": 2.3,
+          "annual_cost_eur": 64000,
+          "confidence": 0.81
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1",
+          "source_id": "node-1",
+          "target_id": "node-2",
+          "label": "handoff",
+          "avg_delay_days": 1.4,
+          "friction_score": 0.67,
+          "evidence_count": 28
+        }
+      ]
+    },
+    "bottlenecks": [
+      {
+        "id": "btl-1",
+        "severity": "high",
+        "title": "Supplier Approval",
+        "description": "Manual approvals via Slack DM and email.",
+        "department": "Operations",
+        "owner_role": "Procurement Lead",
+        "avg_delay_days": 2.3,
+        "annual_cost_eur": 64000,
+        "action_confidence": 0.79,
+        "suggested_actions": [
+          "Introduce SLA for approvals (24h)",
+          "Auto-create Jira task for approvals"
+        ]
+      }
+    ],
+    "confidence_assessment": "Confidence is medium-high due to signal density and interview corroboration."
+  },
+  "is_current": true
+}

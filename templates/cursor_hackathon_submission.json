@@ -1,0 +1,114 @@
+{
+  "hackathon": "Cursor Hackathon",
+  "submission_version": "1.0",
+  "submitted_at_utc": "2026-05-07T20:16:00Z",
+  "team": {
+    "name": "KLAR",
+    "members": [
+      {
+        "name": "YOUR_NAME",
+        "role": "Founder / Builder",
+        "email": "your@email.com"
+      }
+    ]
+  },
+  "project": {
+    "name": "KLAR",
+    "tagline": "Organizational intelligence platform for European SMEs.",
+    "one_liner": "KLAR ingests company signals and AI interviews to generate a live Mirror Report of real workflows, bottlenecks, and cost of friction.",
+    "problem": "SMEs lose significant time and money to hidden process bottlenecks spread across Slack, email, Jira, docs, and meetings.",
+    "solution": "KLAR combines multi-source ingestion with AI-driven interview insights to build a process graph, detect bottlenecks, estimate annual cost, and suggest actionable fixes.",
+    "target_users": [
+      "SME founders",
+      "Operations leaders",
+      "Department managers"
+    ],
+    "status": "MVP in progress"
+  },
+  "build_with_cursor": {
+    "how_cursor_helped": [
+      "Structured full-stack implementation across FastAPI backend and Next.js frontend.",
+      "Accelerated module scaffolding for ingestion, reports, compliance, and interview flows.",
+      "Improved iteration speed on CI checks, linting, and test execution."
+    ],
+    "ai_usage_notes": "Cursor was used as the primary coding copilot for architecture implementation, endpoint scaffolding, and workflow automation."
+  },
+  "tech_stack": {
+    "backend": [
+      "FastAPI",
+      "SQLAlchemy async",
+      "Celery",
+      "Redis"
+    ],
+    "frontend": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "React Flow"
+    ],
+    "database": [
+      "Postgres",
+      "pgvector",
+      "Supabase"
+    ],
+    "ai": [
+      "Anthropic Claude",
+      "OpenAI embeddings",
+      "Whisper STT",
+      "TTS provider"
+    ],
+    "infra": [
+      "Docker Compose",
+      "Render",
+      "Vercel"
+    ]
+  },
+  "core_features": [
+    "Data ingestion from collaboration and workflow tools.",
+    "PII stripping and pseudonymization pipeline.",
+    "Process graph mining and bottleneck detection.",
+    "Mirror Report with executive summary and suggested actions.",
+    "Interview workflow with explicit consent logging.",
+    "GDPR and EU AI Act-oriented compliance endpoints."
+  ],
+  "architecture_summary": {
+    "data_flow": [
+      "Connector sync -> raw signals",
+      "PII stripping -> embeddings",
+      "Analysis tasks -> process nodes/edges",
+      "Bottleneck scoring -> report generation",
+      "Dashboard + mirror map visualization"
+    ],
+    "multi_tenant_model": "Organization-scoped data model with org_id isolation and row-level security strategy."
+  },
+  "demo": {
+    "video_url": "https://YOUR_DEMO_VIDEO_URL",
+    "live_url": "https://YOUR_LIVE_APP_URL",
+    "screenshots": [
+      "https://YOUR_SCREENSHOT_1_URL",
+      "https://YOUR_SCREENSHOT_2_URL"
+    ]
+  },
+  "repository": {
+    "url": "https://github.com/YOUR_USERNAME/KLAR",
+    "branch": "main",
+    "readme": "https://github.com/YOUR_USERNAME/KLAR#readme"
+  },
+  "judging_highlights": {
+    "innovation": "Combines passive operational signals with active AI interviews for richer process intelligence.",
+    "impact": "Turns hidden organizational friction into quantified bottlenecks and concrete actions.",
+    "feasibility": "Incremental milestones, modular architecture, and async pipelines support staged delivery.",
+    "responsible_ai": "Consent gating, right-to-decline, audit logging, pseudonymization, and deletion workflows are first-class."
+  },
+  "next_30_days": [
+    "Complete first integration end-to-end (Slack).",
+    "Ship stable mirror map with filtered process navigation.",
+    "Harden interview loop and compliance workflows.",
+    "Deploy pilot environment and onboard first design partner."
+  ],
+  "contact": {
+    "name": "YOUR_NAME",
+    "email": "your@email.com",
+    "linkedin": "https://linkedin.com/in/YOUR_PROFILE"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "organisation": {
+    "name": "NordTech Solutions GmbH",
+    "slug": "nordtech",
+    "plan": "diagnostic",
+    "employee_count": 120,
+    "data_region": "eu-west"
+  },
+  "users": [
+    {"email": "anna.mueller@nordtech.eu", "role": "owner", "full_name": "Anna Müller"},
+    {"email": "lars.berg@nordtech.eu", "role": "admin", "full_name": "Lars Berg"},
+    {"email": "sofia.petrov@nordtech.eu", "role": "member", "full_name": "Sofia Petrov"},
+    {"email": "marcus.chen@nordtech.eu", "role": "analyst", "full_name": "Marcus Chen"},
+    {"email": "elena.rossi@nordtech.eu", "role": "member", "full_name": "Elena Rossi"}
+  ],
+  "signals": [
+    {"source": "slack", "signal_type": "message", "external_id": "s_001", "actor": "[User_001]", "content": "Design review for the Apex client is stuck — waiting on product specs from engineering", "channel": "design-team", "occurred_at": "-2h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_002", "actor": "[User_002]", "content": "Can we get an update on the Q3 budget approval? Finance has been sitting on it for a week", "channel": "operations", "occurred_at": "-3h"},
+    {"source": "jira", "signal_type": "ticket", "external_id": "s_003", "actor": "[User_003]", "content": "NT-234: API integration blocked by missing security review from compliance", "status": "Blocked", "occurred_at": "-4h"},
+    {"source": "gmail", "signal_type": "message", "external_id": "s_004", "actor": "[User_004]", "content": "Re: Vendor contract renewal — legal hasn't responded to my last 3 emails about the SLA terms", "subject": "Re: Vendor contract renewal", "occurred_at": "-5h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_005", "actor": "[User_005]", "content": "Sprint planning postponed again because we're still waiting on requirements from the client success team", "channel": "engineering", "occurred_at": "-6h"},
+    {"source": "gdrive", "signal_type": "document", "external_id": "s_006", "actor": "[User_001]", "content": "Q3 OKR Progress Tracker — last modified by multiple people, conflicting versions", "occurred_at": "-7h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_007", "actor": "[User_003]", "content": "Third time this month the deployment pipeline broke because of environment config mismatch between staging and prod", "channel": "devops", "occurred_at": "-8h"},
+    {"source": "jira", "signal_type": "ticket", "external_id": "s_008", "actor": "[User_002]", "content": "NT-221: Customer onboarding SLA missed — handoff from sales to CS took 5 days instead of 1", "status": "Escalated", "occurred_at": "-1d"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_009", "actor": "[User_004]", "content": "Does anyone know who owns the vendor evaluation process? I've asked 3 people and got 3 different answers", "channel": "procurement", "occurred_at": "-1d 2h"},
+    {"source": "gmail", "signal_type": "message", "external_id": "s_010", "actor": "[User_005]", "content": "FYI the data migration script failed again — same issue as last sprint, we never properly documented the fix", "subject": "Data migration failure", "occurred_at": "-1d 4h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_011", "actor": "[User_001]", "content": "QA found 12 bugs in the release candidate — half are regressions from the last hotfix that wasn't properly tested", "channel": "engineering", "occurred_at": "-1d 6h"},
+    {"source": "jira", "signal_type": "ticket", "external_id": "s_012", "actor": "[User_003]", "content": "NT-228: Compliance review for GDPR data mapping is 2 weeks overdue", "status": "In Progress", "occurred_at": "-2d"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_013", "actor": "[User_002]", "content": "The weekly cross-team sync was cancelled again — 4th time this quarter. How are we supposed to align?", "channel": "general", "occurred_at": "-2d 2h"},
+    {"source": "gdrive", "signal_type": "document", "external_id": "s_014", "actor": "[User_004]", "content": "Incident Response Runbook v3 — outdated, references deprecated monitoring tool", "occurred_at": "-2d 4h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_015", "actor": "[User_005]", "content": "Client Apex is threatening to churn because their support tickets keep getting bounced between teams", "channel": "client-success", "occurred_at": "-2d 6h"},
+    {"source": "gmail", "signal_type": "message", "external_id": "s_016", "actor": "[User_001]", "content": "Re: New hire onboarding — IT provisioning took 8 days, new developer couldn't work for over a week", "subject": "IT Provisioning Delay", "occurred_at": "-3d"},
+    {"source": "jira", "signal_type": "ticket", "external_id": "s_017", "actor": "[User_002]", "content": "NT-240: Customer data export request (GDPR Art. 20) — no automated process, manual export took 3 days", "status": "Done", "occurred_at": "-3d 2h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_018", "actor": "[User_003]", "content": "Engineering and design are using different component libraries — every handoff requires rework", "channel": "design-team", "occurred_at": "-3d 4h"},
+    {"source": "slack", "signal_type": "message", "external_id": "s_019", "actor": "[User_004]", "content": "Release notes never make it to customer success before the release goes live. We find out from clients", "channel": "client-success", "occurred_at": "-3d 6h"},
+    {"source": "gdrive", "signal_type": "document", "external_id": "s_020", "actor": "[User_005]", "content": "Architecture Decision Records folder — last updated 6 months ago despite 4 major system changes", "occurred_at": "-4d"}
+  ],
+  "interviews": [
+    {
+      "interviewee": "lars.berg@nordtech.eu",
+      "status": "completed",
+      "duration_sec": 1440,
+      "focus_areas": ["Cross-team coordination", "Budget approval workflow"],
+      "ai_summary": "Lars described significant friction in the budget approval process. Requests go through 4 levels of approval (team lead → department head → finance → CFO) with no SLA at any stage. Average time from request to approval is 11 working days. The weekly cross-team sync meeting has been inconsistently held, leading to misalignment between engineering and product teams. He estimates 15% of his team's time is spent on coordination overhead.",
+      "consent_version": "1.0"
+    },
+    {
+      "interviewee": "sofia.petrov@nordtech.eu",
+      "status": "completed",
+      "duration_sec": 1260,
+      "focus_areas": ["Engineering workflow", "Deployment process"],
+      "ai_summary": "Sofia highlighted the deployment pipeline as a major pain point. Environment configuration differences between staging and production cause approximately 30% of deployments to fail on first attempt. There's no standardized rollback procedure — each team member has their own approach. She also noted that the design-to-engineering handoff is problematic because they use incompatible component libraries, requiring manual translation of every design specification.",
+      "consent_version": "1.0"
+    },
+    {
+      "interviewee": "marcus.chen@nordtech.eu",
+      "status": "completed",
+      "duration_sec": 1080,
+      "focus_areas": ["Client onboarding", "Support escalation"],
+      "ai_summary": "Marcus revealed that the client onboarding process has no single owner. The handoff from sales to client success involves 3 separate Slack messages, a shared Google Doc, and a Jira ticket — but there's no checklist or SLA. He estimates that 1 in 4 onboardings misses the promised timeline. Support ticket routing is also problematic: tickets bounce between 2-3 teams before reaching the right person, adding 2-3 days to resolution time.",
+      "consent_version": "1.0"
+    }
+  ],
+  "process_nodes": [
+    {"name": "Budget Approval", "department": "Finance", "node_type": "process", "owner_role": "CFO", "avg_delay_days": 11.0, "annual_cost_eur": 245000, "confidence": 0.82},
+    {"name": "Design Handoff", "department": "Design", "node_type": "handoff", "owner_role": "Design Lead", "avg_delay_days": 3.5, "annual_cost_eur": 84000, "confidence": 0.71},
+    {"name": "Security Review", "department": "Compliance", "node_type": "process", "owner_role": "Security Engineer", "avg_delay_days": 8.0, "annual_cost_eur": 168000, "confidence": 0.65},
+    {"name": "Deployment Pipeline", "department": "Engineering", "node_type": "process", "owner_role": "DevOps Lead", "avg_delay_days": 1.5, "annual_cost_eur": 52000, "confidence": 0.88},
+    {"name": "Client Onboarding", "department": "Client Success", "node_type": "process", "owner_role": "CS Manager", "avg_delay_days": 5.0, "annual_cost_eur": 125000, "confidence": 0.79},
+    {"name": "Vendor Evaluation", "department": "Procurement", "node_type": "decision", "owner_role": "Unknown", "avg_delay_days": 7.5, "annual_cost_eur": 156000, "confidence": 0.55},
+    {"name": "Sprint Planning", "department": "Product", "node_type": "process", "owner_role": "Product Manager", "avg_delay_days": 2.0, "annual_cost_eur": 48000, "confidence": 0.75},
+    {"name": "Support Escalation", "department": "Support", "node_type": "handoff", "owner_role": "Support Lead", "avg_delay_days": 2.5, "annual_cost_eur": 62000, "confidence": 0.83},
+    {"name": "Release Communication", "department": "Product", "node_type": "process", "owner_role": "Product Manager", "avg_delay_days": 1.0, "annual_cost_eur": 28000, "confidence": 0.72},
+    {"name": "IT Provisioning", "department": "IT", "node_type": "process", "owner_role": "IT Admin", "avg_delay_days": 8.0, "annual_cost_eur": 95000, "confidence": 0.68}
+  ],
+  "bottlenecks": [
+    {"process": "Budget Approval", "severity": "critical", "title": "11-Day Budget Approval Cycle", "description": "4-level approval chain with no SLAs at any stage. Average 11 working days from request to approval.", "annual_cost_eur": 245000, "suggested_actions": ["Implement delegation of authority for amounts under €10K", "Add approval SLAs at each stage", "Enable parallel approvals where possible"]},
+    {"process": "Security Review", "severity": "critical", "title": "Security Review Backlog", "description": "Single security engineer reviewing all compliance and security items. 8-day average queue.", "annual_cost_eur": 168000, "suggested_actions": ["Hire additional security reviewer", "Create pre-approved security patterns for common architectures", "Implement risk-based review tiers"]},
+    {"process": "Vendor Evaluation", "severity": "high", "title": "Unowned Vendor Process", "description": "No clear process owner. Employees report getting different answers about who manages vendor evaluation.", "annual_cost_eur": 156000, "suggested_actions": ["Assign explicit process owner", "Create vendor evaluation checklist", "Implement approved vendor list"]},
+    {"process": "Client Onboarding", "severity": "high", "title": "Fragmented Client Onboarding", "description": "No single owner, 3+ handoff tools, 25% of onboardings miss SLA.", "annual_cost_eur": 125000, "suggested_actions": ["Assign single onboarding owner per client", "Digitize onboarding checklist", "Implement CRM-triggered handoff"]},
+    {"process": "IT Provisioning", "severity": "high", "title": "8-Day IT Provisioning", "description": "New hire IT setup takes 8 days on average, blocking productivity.", "annual_cost_eur": 95000, "suggested_actions": ["Pre-provision standard equipment", "Automate account creation", "Start provisioning at offer acceptance"]}
+  ]
+}

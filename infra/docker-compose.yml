@@ -1,0 +1,72 @@
+# infra/docker-compose.yml — Klar local development environment
+services:
+  api:
+    build: ../backend
+    ports: ["8000:8000"]
+    env_file: ../.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+    volumes:
+      - ../backend:/app
+      - ../ai_pipeline:/app/ai_pipeline
+    environment:
+      - PYTHONPATH=/app
+
+  worker:
+    build: ../backend
+    env_file: ../.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
+    volumes:
+      - ../backend:/app
+      - ../ai_pipeline:/app/ai_pipeline
+    environment:
+      - PYTHONPATH=/app
+
+  beat:
+    build: ../backend
+    env_file: ../.env
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app beat --loglevel=info
+    volumes:
+      - ../backend:/app
+    environment:
+      - PYTHONPATH=/app
+
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_DB: klar
+      POSTGRES_USER: klar
+      POSTGRES_PASSWORD: klar
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klar"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

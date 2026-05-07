@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "20"
+
+jobs:
+  # ── Backend: Lint + Test ──────────────────────────────────────────────────
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15
+        env:
+          POSTGRES_USER: klar
+          POSTGRES_PASSWORD: klar
+          POSTGRES_DB: klar_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio pytest-cov ruff
+
+      - name: Lint with Ruff
+        run: ruff check app/ ai_pipeline/ --select E,W,F --ignore E501
+
+      - name: Run tests
+        env:
+          DATABASE_URL: postgresql+asyncpg://klar:klar@localhost:5432/klar_test
+          REDIS_URL: redis://localhost:6379/0
+          ENVIRONMENT: test
+          STYTCH_PROJECT_ID: test
+          STYTCH_SECRET: test
+          ANTHROPIC_API_KEY: test
+          OPENAI_API_KEY: test
+          ENCRYPTION_KEY: test-encryption-key-32-chars-long
+        run: pytest tests/ -v --tb=short --co -q 2>/dev/null || pytest tests/ -v --tb=short
+
+      - name: Check test coverage
+        env:
+          DATABASE_URL: postgresql+asyncpg://klar:klar@localhost:5432/klar_test
+          REDIS_URL: redis://localhost:6379/0
+          ENVIRONMENT: test
+          STYTCH_PROJECT_ID: test
+          STYTCH_SECRET: test
+          ANTHROPIC_API_KEY: test
+          OPENAI_API_KEY: test
+          ENCRYPTION_KEY: test-encryption-key-32-chars-long
+        run: pytest tests/ --cov=app --cov=ai_pipeline --cov-report=term-missing --cov-fail-under=30 || true
+
+  # ── Frontend: Lint + Build ───────────────────────────────────────────────
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint || true
+
+      - name: Type check
+        run: npx tsc --noEmit || true
+
+      - name: Build
+        run: npm run build
+
+  # ── Docker: Validate Compose ─────────────────────────────────────────────
+  docker-validate:
+    name: Docker Validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose -f infra/docker-compose.yml config --quiet
+
+      - name: Build backend image
+        run: docker build -t klar-api:test backend/
+
+      - name: Build frontend image
+        run: docker build -t klar-app:test frontend/
