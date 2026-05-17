@@ -83,7 +83,7 @@
   },
   "demo": {
     "video_url": "https://YOUR_DEMO_VIDEO_URL",
-    "live_url": "https://YOUR_LIVE_APP_URL",
+    "live_url": "http://localhost:3000/dashboardL",
     "screenshots": [
       "https://YOUR_SCREENSHOT_1_URL",
       "https://YOUR_SCREENSHOT_2_URL"
